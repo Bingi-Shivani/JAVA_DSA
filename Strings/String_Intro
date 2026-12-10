@@ -1,32 +1,27 @@
 
-# Strings in Java
-
-## =>. What is a String?
+Strings in Java
+=========================================================================================================================================================
+=>. What is a String?
 
 - A String is a sequence of characters.
 - In Java, String is a predefined class available in the `java.lang` package.
 - Strings store text such as names, words, sentences, etc.
 - Strings are immutable in Java.----> once a String object is created, its value cannot be changed.
 
-### => Declaring and Initializing Strings
+=> Declaring and Initializing Strings
 
 We can create Strings in two ways:
 
-**1. Using String Literal**
+1. Using String Literal**
 
-```java
-String s = "Hello";
-```
+    String s = "Hello";
 
-**2. Using the new Keyword**
+2. Using the new Keyword**
 
-```java
-String s = new String("Hello");
-```
+    String s = new String("Hello");
 
-### => Example Program
-
-```java
+=> Example Program
+--------------------------
 public class Main {
     public static void main(String[] args) {
         String s = "Hello";
@@ -35,79 +30,66 @@ public class Main {
         System.out.println(s.length());
     }
 }
-```
-
-**Output:**
-```text
+Output:
 Hello
 5
-```
+-----------------------------------------------------------------------------------------------
 
-### => Important Properties
-
-1. String is a class in Java.
-2. Strings are immutable.
-3. String indexing starts from 0.
-4. The `length()` method returns the number of characters.
-5. Strings can contain letters, numbers, symbols and spaces.
-
-### => String Pooling
+=> String Pooling
+-------------------------
 
 - The String Pool is a special memory area inside the Java Heap where Java stores String literals so that identical strings can reuse the same object.
 - The main purpose is to save memory by avoiding duplicate String objects.
 
-**Example:**
+Example:
+-----------
+=> Using String Literal:
 
-**=> Using String Literal:**
-
-```java
 String s1 = "Hello";
 String s2 = "Hello";
 
 System.out.println(s1 == s2);
-```
-**Output:**
-```text
+
+Output:
+
 true  ---> WHY?? ---> - s1 creates a String object containing "Hello" in the String Pool.
                       - s2 checks whether "Hello" already exists in the pool.
                       - Since it exists, s2 refers to the same object.
 
-                  ###s1 --> [ Hello ] <-- s2
+                  s1 --> [ Hello ] <-- s2
               s1 and s2 points to the same memory location, which has the same value "Hello"
-```
-**=> Using "new" keyword:**
 
-```java
+=> Using "new" keyword:
+-----------------------------------------
 String s1 = "Hello";
 String s2 = new String("Hello");
 
 System.out.println(s1 == s2);
-```
 
-**Output:**
-```text
+Output:
+
 false  ---> WHY?? ---> - s1 refers to the pooled "Hello" object.
                        - new String("Hello") explicitly creates a separate String object in the heap.
                        - Both contain the same text, but they are different objects.
-```
 
-### "new" creates new memory location.... String literal points to the common memory location with the same "value".
+"new" creates new memory location.... String literal points to the common memory location with the same "value".
 
-- **String Literal:** If the same literal already exists in the String Pool, Java reuses the existing pooled object.
-- **new String():** Explicitly creates a new String object in the heap, separate from the pooled object.
+- String Literal: If the same literal already exists in the String Pool, Java reuses the existing pooled object.
+- new String(): Explicitly creates a new String object in the heap, separate from the pooled object.
 
-**Example**
-```java
+Example:
+
 String s1 = "Hello";
 String s2 = new String("Hello");
 
 System.out.println(s1 == s2); ---> compares object references (instances) O/p -> false
 System.out.println(s1.equals(s2)); ---> compares the value -> true
-```
 
-### Strings are immutable, but String reference variables can be reassigned. ###
 
-```java
+Strings are immutable, but String reference variables can be reassigned.
+    |
+    |
+   \ /
 String s1 = "Hello";
 String s2 = s1;
 
@@ -115,4 +97,17 @@ s1 = s1 + " World";
 
 System.out.println(s1); ---> Hello World
 System.out.println(s2); ---> Hello
-```
+
+
+===============================================================================================================================================
+=> Important Properties
+
+1. String is a class in Java.
+2. Strings are immutable.
+3. String indexing starts from 0.
+4. The `length()` method returns the number of characters.
+5. Strings can contain letters, numbers, symbols and spaces.
+6. Strings are immutable, but String reference variables can be reassigned.
+7. String Literal: If the same literal already exists in the String Pool, Java reuses the existing pooled object.
+8. new String(): Explicitly creates a new String object in the heap, separate from the pooled object.
+
